@@ -565,6 +565,12 @@ Its long-term innovation focuses on:
 
 ---
 
-\<p align="center">   \<strong>ClassOra – Every Space. Every Schedule. Optimized by AI.\</strong> \</p>
+---
 
-\<p align="center">   Built to make campus infrastructure smarter, scheduling simpler, and resource utilization more efficient. \</p>
+<p align="center">
+  <strong>ClassOra – Every Space. Every Schedule. Optimized by AI.</strong>
+</p>
+
+<p align="center">
+  Built to make campus infrastructure smarter, scheduling simpler, and resource utilization more efficient.
+</p>
