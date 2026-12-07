@@ -1,28 +1,27 @@
-# ClassIQ – Intelligent Classroom Optimization
+# ClassOra – Intelligent Classroom Optimization
+
 ### Every Space. Every Schedule. Optimized by AI.
 
-<p align="center">
-  <strong>AI-Powered Campus Scheduling & Classroom Resource Optimization Platform</strong>
-</p>
+**An intelligent campus scheduling and classroom resource optimization platform designed to improve academic space utilization, simplify classroom allocation, and support smarter institutional decision-making.**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Vertical-Campus-2563EB?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/AI-Machine%20Learning-8B5CF6?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Optimization-Google%20OR--Tools-16A34A?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Status-Competition%20Project-0891B2?style=for-the-badge" />
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Domain-Smart%20Campus-2563EB?style=for-the-badge](https://img.shields.io/badge/Domain-Smart%20Campus-2563EB?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Platform-Web%20Application-8B5CF6?style=for-the-badge](https://img.shields.io/badge/Platform-Web%20Application-8B5CF6?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Hosting-Firebase-FFCA28?style=for-the-badge](https://img.shields.io/badge/Hosting-Firebase-FFCA28?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Status-Prototype-0891B2?style=for-the-badge](https://img.shields.io/badge/Status-Prototype-0891B2?style=for-the-badge)" />
+\</p>
 
 ---
 
 ## 1. Project Overview
 
-**ClassIQ** is an intelligent campus management and classroom optimization platform that transforms traditional, manually managed academic scheduling into a data-driven and AI-assisted process.
+**ClassOra** is an intelligent classroom management and academic space optimization platform that aims to transform traditional classroom allocation and timetable management into a more efficient, organized, and data-driven process.
 
-Educational institutions frequently struggle with classroom allocation conflicts, inefficient timetables, overcrowded rooms, underutilized infrastructure, and unpredictable classroom availability.
+Educational institutions frequently face challenges such as classroom scheduling conflicts, inefficient room allocation, overcrowded classrooms, underutilized infrastructure, and difficulties in managing timetable changes.
 
-ClassIQ addresses these challenges through constraint-based timetable optimization, intelligent classroom allocation, occupancy prediction, unused-space detection, and automated scheduling recommendations.
+ClassOra addresses these challenges through a centralized platform for classroom management, intelligent allocation recommendations, scheduling conflict detection, occupancy simulation, and resource utilization insights.
 
-Rather than simply managing classroom bookings, ClassIQ helps institutions make smarter decisions about **when, where, and how their academic spaces should be utilized.**
+Rather than simply managing classroom bookings, ClassOra aims to help institutions make smarter decisions about **when, where, and how their academic spaces should be utilized.**
 
 ### Our Vision
 
@@ -32,117 +31,148 @@ To transform educational campuses into intelligent, resource-efficient environme
 
 ## 2. Chosen Vertical
 
-**Campus – Smart Education Infrastructure & Resource Optimization**
+**Campus – Smart Education Infrastructure and Resource Optimization**
 
-ClassIQ focuses on improving the operational efficiency of educational institutions through intelligent academic scheduling and campus space management.
+ClassOra focuses on improving the operational efficiency of educational institutions through intelligent academic scheduling, classroom allocation, and campus resource management.
+
+### Target Audience
+
+- College Administrators
+- Department Coordinators
+- Faculty Members
+- Students
+- Facility Managers
+- Educational Institutions
 
 ---
 
-## 3. Problem Identified
+## 3. Problem Statement
 
 Educational institutions often depend on manual processes and disconnected systems to manage classrooms and academic timetables.
 
 This creates several operational challenges:
 
-- **Timetable complexity:** Preparing academic schedules while considering faculty, subjects, divisions, and classroom availability is time-consuming.
-- **Classroom conflicts:** Multiple classes may accidentally be assigned to the same room or faculty member.
-- **Capacity mismatch:** Small classes may occupy large classrooms while larger divisions struggle to find suitable spaces.
-- **Underutilized infrastructure:** Classrooms may remain unused or unnecessarily reserved during available academic hours.
-- **Unpredictable occupancy:** Administrators often lack visibility into actual or expected classroom demand.
-- **Inefficient rescheduling:** Faculty absences, room maintenance, and unexpected changes make manual timetable adjustments difficult.
-- **Limited analytics:** Institutions lack centralized insights into classroom utilization and resource efficiency.
+- **Timetable Complexity:** Preparing schedules while considering faculty, subjects, divisions, and classroom availability is time-consuming.
+- **Classroom Conflicts:** Multiple classes may accidentally be assigned to the same room or faculty member.
+- **Capacity Mismatch:** Smaller divisions may occupy large classrooms while larger divisions struggle to find suitable spaces.
+- **Underutilized Infrastructure:** Classrooms may remain unused or unnecessarily reserved during available academic hours.
+- **Unpredictable Occupancy:** Administrators may lack visibility into actual or expected classroom demand.
+- **Inefficient Rescheduling:** Faculty absences, room maintenance, and unexpected changes make manual timetable adjustments difficult.
+- **Limited Analytics:** Institutions often lack centralized insights into classroom utilization and resource efficiency.
 
 ### The Core Problem
 
-**How can educational institutions intelligently allocate classrooms, optimize academic timetables, predict room occupancy, and maximize existing campus infrastructure without requiring expensive infrastructure upgrades?**
+**How can educational institutions intelligently allocate classrooms, optimize academic timetables, identify underutilized spaces, and improve campus infrastructure utilization without requiring expensive infrastructure upgrades?**
 
 ---
 
-## 4. Target Audience
+## 4. Proposed Solution
 
-ClassIQ is designed for:
+ClassOra provides a centralized platform for managing academic spaces and supporting better classroom allocation decisions.
 
-| Audience | Value Provided |
-|---|---|
-| College Administrators | Centralized campus scheduling and resource management |
-| Department Coordinators | Department-wise timetable and classroom allocation |
-| Faculty Members | Accessible schedules and classroom assignments |
-| Students | Updated timetables and classroom information |
-| Facility Managers | Classroom availability and utilization insights |
-| Educational Institutions | Better infrastructure utilization and operational efficiency |
-
----
-
-## 5. Proposed Solution
-
-ClassIQ provides a centralized, AI-powered platform that combines academic scheduling, classroom management, predictive analytics, and resource optimization.
+The long-term vision combines academic scheduling, constraint-based optimization, occupancy analytics, predictive insights, and intelligent recommendations.
 
 ### Core Modules
 
-**1. AI Timetable Generator**
+**1. Intelligent Classroom Allocation**
 
-Generates optimized academic timetables by considering faculty availability, subject requirements, classroom capacity, divisions, laboratory requirements, and institutional scheduling rules.
+Recommends suitable classrooms based on student strength, available seating capacity, classroom facilities, and scheduling availability.
 
-**2. Intelligent Classroom Allocation**
+**2. Classroom Management**
 
-Recommends suitable classrooms based on student strength, available seating capacity, room facilities, location, and scheduling constraints.
+Allows administrators to manage classroom information, seating capacities, facilities, and availability.
 
-**3. Classroom Occupancy Monitoring**
+**3. Scheduling Conflict Detection**
 
-Displays classroom availability and occupancy through schedule-based estimates, simulated readings, and future IoT integration.
+Identifies scheduling conflicts and helps prevent incompatible classroom assignments.
 
-**4. Predictive Occupancy Analytics**
+**4. Classroom Occupancy Simulation**
 
-Uses historical and contextual information to estimate future classroom demand and occupancy.
+Demonstrates classroom occupancy scenarios through simulated student entry and exit activities.
 
-**5. Unused Classroom Detection**
+**5. Underutilized Classroom Detection**
 
-Identifies underutilized spaces, cancelled lecture reservations, excess classroom capacity, and opportunities for better allocation.
+Helps identify opportunities to improve classroom capacity utilization through schedule-based analysis.
 
-**6. AI Optimization Engine**
+**6. Admin Dashboard**
 
-Evaluates current allocations and recommends improved classroom assignments with explanations and expected utilization benefits.
+Provides administrative controls for reviewing allocation requests, managing campus information, and maintaining application records.
 
-**7. Conflict Detection**
+**7. Data Backup and Restoration**
 
-Identifies faculty double bookings, classroom conflicts, division clashes, capacity violations, and unavailable resources.
+Supports exporting campus records into JSON files and restoring previously exported records.
 
-**8. Smart Rescheduling**
+**8. Predictive Occupancy Analytics – Planned**
 
-Suggests alternative classrooms and schedules when faculty members are absent, rooms become unavailable, or academic schedules change.
+Future integration of historical data and machine learning models to estimate classroom demand and occupancy.
 
-**9. Campus Resource Analytics**
+**9. AI-Based Timetable Optimization – Planned**
 
-Provides department-wise, building-wise, and time-slot-wise utilization insights through interactive dashboards and visual reports.
+Future integration of constraint programming to generate optimized academic timetables.
+
+**10. Smart Rescheduling – Planned**
+
+Future recommendations for alternative classroom assignments when rooms become unavailable or academic schedules change.
 
 ---
 
-## 6. Approach and Decision-Making Logic
+## 5. Current Implemented Features
 
-ClassIQ combines constraint programming, machine learning, statistical analysis, and rule-based decision-making.
+The current prototype includes the following functionality:
 
-### A. Intelligent Timetable Generation
+| Feature                  | Description                                 | Status      |
+| ------------------------ | ------------------------------------------- | ----------- |
+| Dashboard                | Classroom and scheduling overview           | Implemented |
+| Classroom Management     | Manage classroom records and capacities     | Implemented |
+| Classroom Allocation     | Recommend suitable available classrooms     | Implemented |
+| Conflict Detection       | Identify scheduling conflicts               | Implemented |
+| Occupancy Simulation     | Demonstrate simulated occupancy changes     | Implemented |
+| Schedule-Based Analytics | Analyze timetable and classroom utilization | Implemented |
+| Admin Dashboard          | Manage administrative operations            | Implemented |
+| Allocation Requests      | Review and approve or reject requests       | Implemented |
+| JSON Export              | Download campus data backups                | Implemented |
+| JSON Import              | Restore campus data from backups            | Implemented |
+| Cloud Database           | Shared institutional data storage           | Planned     |
+| User Authentication      | Secure multi-user authentication            | Planned     |
+| ML Occupancy Prediction  | Predict classroom demand                    | Planned     |
+| OR-Tools Optimization    | Constraint-based timetable generation       | Planned     |
+| IoT Integration          | Real-time sensor-based occupancy            | Planned     |
 
-The timetable generator uses **Google OR-Tools CP-SAT** to solve academic scheduling constraints.
+**Important:** Occupancy simulation is not real-time physical occupancy monitoring. Current analytics are based on application and timetable data, not independently measured campus sensor readings.
 
-Inputs include:
-- Subjects and required weekly lecture hours.
-- Faculty availability.
-- Division and student strength.
-- Classroom capacity.
-- Laboratory requirements.
-- Working days and time slots.
-- Room availability.
+---
 
-**Hard constraints – Must always be satisfied:**
-- A faculty member cannot teach two classes simultaneously.
+## 6. Intelligent Classroom Allocation
+
+ClassOra aims to improve classroom allocation by evaluating room suitability before recommending an assignment.
+
+### Allocation Parameters
+
+- Student strength
+- Classroom capacity
+- Time-slot availability
+- Classroom facilities
+- Room type
+- Existing schedule
+- Resource availability
+
+### Allocation Logic
+
+The current prototype evaluates available classroom information and provides allocation recommendations based on its implemented rules.
+
+The intended optimization model will consider:
+
+**Hard Constraints – Must Be Satisfied**
+
 - A classroom cannot host multiple classes simultaneously.
+- A faculty member cannot teach multiple classes simultaneously.
 - A division cannot attend multiple classes simultaneously.
-- Classroom capacity must accommodate the assigned students.
-- Laboratory subjects must use suitable laboratories.
-- Classes cannot be scheduled during unavailable periods.
+- Classroom capacity must accommodate assigned students.
+- Required facilities must be available.
+- Classes must be scheduled during available periods.
 
-**Soft constraints – Optimized whenever possible:**
+**Soft Constraints – Optimized Where Possible**
+
 - Minimize unused seating capacity.
 - Balance faculty workload.
 - Reduce student timetable gaps.
@@ -150,27 +180,27 @@ Inputs include:
 - Minimize unnecessary classroom changes.
 - Improve overall classroom utilization.
 
-The solver searches for a feasible schedule and optimizes the selected objectives.
+### Future Optimization Engine
 
-If no feasible solution exists, the system should identify the conflicting constraints rather than publish an invalid timetable.
+The planned optimization engine will use **Google OR-Tools CP-SAT** to solve timetable scheduling constraints and optimize classroom allocation.
 
-### B. Smart Classroom Allocation
+---
 
-The allocation engine evaluates available rooms using:
+## 7. Occupancy Monitoring and Analytics
 
-- Capacity suitability.
-- Time-slot availability.
-- Required equipment.
-- Room type.
-- Department requirements.
-- Faculty availability.
-- Building location.
+ClassOra includes an occupancy simulation feature to demonstrate how classroom occupancy may change during academic activities.
 
-It prioritizes classrooms that satisfy all mandatory requirements while minimizing unnecessary capacity wastage.
+### Current Capabilities
 
-### C. Occupancy Prediction
+- Simulated student entry and exit.
+- Dynamic occupancy changes.
+- Classroom availability scenarios.
+- Schedule-based utilization analysis.
+- Identification of potentially underutilized spaces.
 
-The prediction module uses features such as:
+### Future Predictive Analytics
+
+The planned prediction module may use:
 
 - Timetable information.
 - Student division strength.
@@ -178,298 +208,243 @@ The prediction module uses features such as:
 - Day of the week.
 - Time of day.
 - Academic calendar.
-- Previous usage patterns.
+- Previous classroom usage patterns.
 
-Machine learning models such as Random Forest and Gradient Boosting can be evaluated to estimate classroom demand.
+Machine learning models such as Random Forest and Gradient Boosting can be evaluated for occupancy prediction.
 
-Model performance is assessed using MAE and RMSE. Prediction quality must be validated against suitable historical or test data.
+Model performance should be assessed using suitable validation data and metrics such as MAE and RMSE.
 
-### D. Unused Classroom Detection
-
-The system compares expected or observed occupancy against classroom capacity and utilization patterns.
-
-Example:
-
-A classroom has 80 seats but is assigned to a division of 18 students.
-
-Estimated capacity utilization:
-
-18 / 80 × 100 = 22.5%
-
-ClassIQ can recommend a smaller suitable classroom if one is available and all scheduling constraints are satisfied.
-
-It also identifies rooms that are scheduled but reported as unused by the occupancy source.
-
-**Important:** A timetable alone cannot prove that a classroom is physically empty. ClassIQ distinguishes schedule-based estimates from sensor-confirmed occupancy.
-
-### E. Optimization Recommendations
-
-Every recommendation considers:
-
-1. Current classroom assignment.
-2. Alternative available classrooms.
-3. Capacity and facility compatibility.
-4. Faculty and division conflicts.
-5. Expected utilization improvement.
-6. Operational feasibility.
-
-Administrators review and approve recommendations before changes are applied to published schedules.
+**Data Transparency:** Simulated readings are demonstration values. Actual classroom occupancy confirmation requires reliable physical sensors or another verified occupancy data source.
 
 ---
 
-## 7. Technology Stack
-
-| Component | Technology | Purpose |
-|---|---|---|
-| Frontend | Next.js, React, TypeScript | Responsive application |
-| UI | Tailwind CSS, shadcn/ui | Interface design |
-| Visualization | Recharts | Analytics and charts |
-| Calendar | FullCalendar | Timetable visualization |
-| Backend | Python, FastAPI | API and business logic |
-| Database | Supabase PostgreSQL | Persistent data storage |
-| Authentication | Supabase Auth | User authentication |
-| Optimization | Google OR-Tools CP-SAT | Timetable optimization |
-| Machine Learning | Scikit-learn, XGBoost | Occupancy prediction |
-| Data Processing | Pandas, NumPy | Data preparation and analysis |
-| Deployment | Vercel, Render | Application hosting |
-
----
-
-## 8. How It Works
+## 8. How ClassOra Works
 
 ### Main Workflow
 
-1. **Institution Setup:** Administrators configure departments, buildings, classrooms, subjects, faculty, and divisions.
-2. **Academic Requirements:** Scheduling requirements, weekly lecture hours, faculty availability, and time slots are entered.
-3. **Timetable Optimization:** The OR-Tools engine evaluates constraints and generates a feasible, optimized timetable.
-4. **Classroom Allocation:** The system recommends suitable rooms according to capacity, facilities, and availability.
-5. **Occupancy Monitoring:** Classroom occupancy is displayed using the selected data source.
-6. **Prediction and Analysis:** The ML module estimates future demand and identifies usage patterns.
-7. **Problem Detection:** The system identifies conflicts and potentially underutilized classrooms.
-8. **Smart Recommendations:** Alternative room assignments and scheduling improvements are suggested.
-9. **Approval and Publishing:** Authorized administrators review and publish timetable changes.
-10. **Reporting:** Campus utilization insights and scheduling reports can be generated.
+1. **Institution Setup:** Administrators configure classroom information and academic requirements.
+2. **Classroom Management:** Classroom capacities and available facilities are maintained.
+3. **Scheduling:** Academic classes and timetable information are entered.
+4. **Classroom Allocation:** The system evaluates available rooms and recommends suitable options.
+5. **Conflict Detection:** Scheduling information is checked for incompatible assignments.
+6. **Occupancy Simulation:** Simulated occupancy scenarios demonstrate classroom usage.
+7. **Resource Analysis:** Schedule-based insights help identify potential utilization improvements.
+8. **Administrative Review:** Allocation requests can be reviewed and approved or rejected.
+9. **Data Backup:** Campus records can be exported and restored using JSON files.
 
 ### Example Scenario
 
-A division containing 58 students needs a classroom.
+A division containing 58 students requires a classroom.
 
 Available classrooms:
 
 | Classroom | Capacity | Availability |
-|---|---:|---|
-| A-101 | 40 | Available |
-| A-102 | 60 | Available |
-| A-103 | 90 | Available |
-| A-104 | 70 | Unavailable |
+| --------- | -------: | ------------ |
+| A-101     |       40 | Available    |
+| A-102     |       60 | Available    |
+| A-103     |       90 | Available    |
+| A-104     |       70 | Unavailable  |
 
-ClassIQ eliminates A-101 because its capacity is insufficient and A-104 because it is unavailable.
+The system eliminates A-101 because its capacity is insufficient and A-104 because it is unavailable.
 
-It then evaluates the remaining suitable rooms and recommends A-102 because it provides sufficient capacity with less unused seating than A-103.
+It then evaluates the remaining suitable rooms and can recommend A-102 because it provides sufficient capacity with less unused seating than A-103.
 
-The final recommendation also considers required facilities and other scheduling constraints.
-
----
-
-## 9. Simulation and Demonstration Environment
-
-ClassIQ is designed to operate even when physical classroom occupancy sensors and institutional historical datasets are unavailable.
-
-A configurable synthetic campus environment can demonstrate the complete workflow.
-
-### Demonstration Dataset
-
-- 3 academic buildings.
-- 30 classrooms.
-- 5 laboratories.
-- 4 departments.
-- 12 divisions.
-- 30 faculty members.
-- Sample academic timetables.
-- Synthetic occupancy records.
-
-These values represent illustrative demonstration data, not actual institutional measurements.
-
-### Simulation Capabilities
-
-- Simulated student entry and exit.
-- Dynamic classroom occupancy.
-- Cancelled lectures.
-- Faculty absences.
-- Classroom unavailability.
-- Overcrowding scenarios.
-- Empty classroom scenarios.
-- Historical occupancy generation.
-
-Simulation controls include Start, Pause, Resume, Reset, and Speed Adjustment.
-
-All simulated readings are clearly identified as demonstration data and kept distinguishable from real sensor measurements.
+The final recommendation should also consider other scheduling constraints and required facilities.
 
 ---
 
-## 10. Main Features and Usage
+## 9. Technology Stack
 
-| Feature | User Action | System Response |
-|---|---|---|
-| Dashboard | Open overview | Displays campus scheduling statistics |
-| Timetable Generator | Enter academic requirements | Generates an optimized schedule |
-| Classroom Allocation | Submit class requirements | Recommends suitable rooms |
-| Live Occupancy | Open occupancy dashboard | Displays room occupancy and availability |
-| Occupancy Prediction | Select a date or time slot | Estimates future classroom demand |
-| Unused Room Detection | Run utilization analysis | Identifies underutilized spaces |
-| Conflict Detection | Validate timetable | Reports scheduling conflicts |
-| Smart Rescheduling | Select an affected class | Suggests feasible alternatives |
-| Resource Analytics | Select department or building | Displays utilization insights |
-| Reports | Choose reporting period | Generates downloadable reports |
+### Currently Implemented
 
----
+| Component         | Technology       | Purpose                       |
+| ----------------- | ---------------- | ----------------------------- |
+| Frontend          | HTML5            | Application structure         |
+| Styling           | CSS3             | Responsive user interface     |
+| Application Logic | JavaScript       | Application functionality     |
+| Browser Storage   | localStorage     | Local campus data persistence |
+| Data Backup       | JSON             | Export and restoration        |
+| Hosting           | Firebase Hosting | Public website deployment     |
+| Version Control   | Git and GitHub   | Source code management        |
+| CI/CD             | GitHub Actions   | Automated deployment workflow |
 
-## 11. Database Architecture
+### Planned Technologies
 
-ClassIQ uses Supabase PostgreSQL for structured and persistent data management.
+| Component          | Technology                  | Intended Purpose               |
+| ------------------ | --------------------------- | ------------------------------ |
+| Frontend Framework | React / Next.js             | Scalable frontend architecture |
+| Backend            | Python, FastAPI             | API and business logic         |
+| Database           | Firebase Firestore          | Centralized cloud data storage |
+| Authentication     | Firebase Authentication     | Secure user authentication     |
+| Optimization       | Google OR-Tools CP-SAT      | Timetable optimization         |
+| Machine Learning   | Scikit-learn, XGBoost       | Occupancy prediction           |
+| Data Processing    | Pandas, NumPy               | Data preparation and analysis  |
+| Visualization      | Recharts                    | Analytics and charts           |
+| IoT                | ESP32 and occupancy sensors | Physical occupancy monitoring  |
 
-Major entities include:
-
-- Profiles and user roles.
-- Institutions and departments.
-- Academic years and semesters.
-- Buildings and classrooms.
-- Classroom equipment.
-- Faculty and availability.
-- Subjects and divisions.
-- Timetable entries and versions.
-- Classroom bookings.
-- Occupancy readings.
-- Occupancy predictions.
-- Optimization recommendations.
-- Scheduling conflicts.
-- Maintenance records.
-- Notifications.
-- Simulation settings.
-- Audit logs.
-
-Relationships, foreign keys, indexes, validation constraints, and Row Level Security are used to maintain data integrity and access control.
+*The planned technologies are part of the proposed development roadmap and are not claimed as currently integrated.*
 
 ---
 
-## 12. Deployment Instructions
+## 10. System Architecture
 
-### Prerequisites
+### Current Architecture
 
-Install:
+The current application follows a lightweight browser-based architecture.
 
-- Node.js (LTS recommended).
-- Python 3.11 or compatible supported version.
-- Git.
-- Supabase account.
+```mermaid
+flowchart TD
+    A[Administrator / User] --> B[ClassOra Web Application]
+    B --> C[HTML and CSS Interface]
+    B --> D[JavaScript Application Logic]
+    D --> E[Classroom Management]
+    D --> F[Allocation Recommendations]
+    D --> G[Conflict Detection]
+    D --> H[Occupancy Simulation]
+    D --> I[Schedule-Based Analytics]
+    E --> J[Browser localStorage]
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+    J --> K[JSON Export / Import]
+    B --> L[Firebase Hosting]
+```
 
-### Step 1: Clone the Repository
+### Proposed Future Architecture
+
+```mermaid
+flowchart TD
+    A[Students / Faculty / Administrators] --> B[ClassOra Web Application]
+    B --> C[Authentication Layer]
+    C --> D[Backend API]
+    D --> E[Firebase Firestore]
+    D --> F[Allocation Engine]
+    D --> G[OR-Tools Optimization Engine]
+    D --> H[Machine Learning Module]
+    I[IoT Occupancy Sensors] --> J[IoT Data Processing]
+    J --> D
+    F --> K[Recommendations]
+    G --> K
+    H --> K
+    K --> B
+```
+
+---
+
+## 11. Data Management and Security
+
+### Current Data Management
+
+The current prototype stores application records using browser `localStorage`.
+
+This provides local persistence without requiring a backend server.
+
+The application also supports:
+
+- JSON data export.
+- JSON data import.
+- Restoration of previously exported records.
+- Clearing locally stored campus data.
+
+### Current Limitations
+
+- Data is stored separately in each browser.
+- Records are not automatically synchronized between devices.
+- Clearing browser storage may remove locally saved records.
+- The current administrative passcode mechanism is client-side and should not be treated as secure authentication.
+- No centralized cloud database or multi-user authorization is currently integrated.
+
+### Planned Cloud Data Management
+
+Future versions will use Firebase Firestore and Firebase Authentication for centralized data storage and access management.
+
+Security improvements will include:
+
+- Role-based access control.
+- Secure authentication.
+- Firestore security rules.
+- Validated server-side operations.
+- Protected administrative actions.
+- Audit logging.
+
+Sensitive credentials and private configuration files must never be committed to the public repository.
+
+---
+
+## 12. Deployment
+
+ClassOra is currently hosted using **Firebase Hosting** and its source code is maintained on GitHub.
+
+### Live Application
+
+**Website:** [https://classora-ba5ff.web.app](https://classora-ba5ff.web.app)
+
+### GitHub Repository
+
+**Repository:** [https://github.com/deeveshnemade2007/ClassOra](https://github.com/deeveshnemade2007/ClassOra)
+
+### Run Locally
+
+#### Prerequisites
+
+- Git
+- A modern web browser
+- Node.js and Firebase CLI for deployment
+
+#### Step 1: Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd <YOUR_PROJECT_FOLDER>
+git clone https://github.com/deeveshnemade2007/ClassOra.git
+cd ClassOra
 ```
 
-### Step 2: Configure the Frontend
+#### Step 2: Open the Application
 
-```bash
-cd frontend
-npm install
-```
-
-Create `.env.local`:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-NEXT_PUBLIC_API_URL=http://localhost:8000
-```
-
-Run:
-
-```bash
-npm run dev
-```
-
-Frontend:
-
-```text
-http://localhost:3000
-```
-
-### Step 3: Configure the Backend
-
-Open a separate terminal:
-
-```bash
-cd backend
-python -m venv venv
-```
-
-Activate the virtual environment.
-
-Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Create `.env`:
-
-```env
-SUPABASE_URL=your_supabase_url
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
-DATABASE_URL=your_database_connection_string
-```
-
-Run FastAPI:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-Backend:
-
-```text
-http://localhost:8000
-```
-
-API documentation:
-
-```text
-http://localhost:8000/docs
-```
-
-### Step 4: Database Setup
-
-1. Create a Supabase project.
-2. Execute the provided database migration scripts.
-3. Configure authentication.
-4. Enable Row Level Security.
-5. Add synthetic demonstration records.
-6. Configure the required environment variables.
-
-### Step 5: Run the Application
-
-Start the frontend and backend in separate terminals.
+The current prototype is a static HTML application.
 
 Open:
 
 ```text
-http://localhost:3000
+public/index.html
 ```
 
-For production, deploy the frontend to Vercel and the backend to Render.
+in a browser, or use the VS Code Live Server extension.
 
-Configure production environment variables, database permissions, CORS, and API URLs before deployment.
+#### Step 3: Install Firebase CLI
 
-**Security:** Never commit `.env` files or expose the Supabase service-role key in frontend code. Use secure server-side authentication and authorization.
+```bash
+npm install -g firebase-tools
+```
+
+#### Step 4: Login to Firebase
+
+```bash
+firebase login
+```
+
+#### Step 5: Deploy
+
+```bash
+firebase deploy --only hosting
+```
+
+After successful deployment, Firebase provides the hosted application URL.
+
+### Automated GitHub Deployment
+
+The repository is configured with GitHub Actions workflows for Firebase Hosting.
+
+The intended deployment process is:
+
+1. Developer pushes changes to the `main` branch.
+2. GitHub Actions detects the push.
+3. Firebase Hosting deployment workflow executes.
+4. Updated application files are deployed to Firebase Hosting.
+
+Pull request workflows are also configured for preview deployments.
+
+Deployment credentials are stored in GitHub repository secrets rather than directly in source code.
 
 ---
 
@@ -477,89 +452,119 @@ Configure production environment variables, database permissions, CORS, and API 
 
 ### Assumptions
 
-- Academic scheduling requirements are provided by authorized administrators.
+- Academic scheduling information is entered by authorized users.
 - Classroom capacities and facilities are maintained accurately.
 - Faculty availability and division strength are updated.
-- Timetable constraints are configurable according to institutional rules.
-- Synthetic data is acceptable for demonstrating the system before real data integration.
-- Administrators approve changes before publishing updated timetables.
+- Timetable constraints are configurable according to institutional requirements.
+- Simulation can demonstrate occupancy scenarios before physical sensor integration.
+- Administrators review important allocation decisions.
 
-### Limitations
+### Current Limitations
 
-- Occupancy predictions depend on the quality and availability of historical data.
-- Synthetic simulation results do not represent actual campus occupancy.
-- Timetable optimization quality depends on correctly configured constraints and objective weights.
-- Physical occupancy confirmation requires suitable IoT sensors or another reliable occupancy data source.
-- External notification services and hardware integrations may require additional configuration.
-- Real-world deployment requires institution-specific academic policies, access permissions, and validation.
-
-### Future Scope
-
-- ESP32-based anonymous occupancy monitoring.
-- Integration with institutional ERP and student information systems.
-- Automated attendance-system integration where authorized.
-- Multi-campus scheduling.
-- Advanced demand forecasting.
-- Energy-aware classroom allocation.
-- Mobile application for students and faculty.
-- Intelligent examination hall allocation.
+- The current prototype uses browser-based local storage rather than centralized cloud data.
+- Occupancy simulation does not represent actual physical classroom occupancy.
+- Current analytics are schedule-based rather than sensor-confirmed.
+- Advanced machine learning prediction is not yet integrated.
+- Full constraint-based timetable generation is not yet implemented.
+- Secure multi-user authentication and role-based authorization are not yet integrated.
+- Institutional ERP and IoT integrations require further development.
 
 ---
 
-## 14. Expected Impact
+## 14. Future Scope
 
-ClassIQ aims to help educational institutions:
+ClassOra has significant potential for expansion into a complete intelligent campus infrastructure platform.
 
-- Reduce manual timetable preparation.
+### Planned Improvements
+
+**1. Firebase Firestore Integration**
+
+Centralized campus records and data synchronization across devices.
+
+**2. Secure Authentication**
+
+Separate access for administrators, faculty members, and students.
+
+**3. AI Timetable Generation**
+
+Constraint-based timetable optimization using Google OR-Tools CP-SAT.
+
+**4. Predictive Occupancy Analytics**
+
+Machine learning models for estimating future classroom demand.
+
+**5. IoT-Based Occupancy Monitoring**
+
+ESP32-based occupancy monitoring using appropriate sensors.
+
+**6. Smart Rescheduling**
+
+Automated alternative classroom recommendations during timetable disruptions.
+
+**7. Advanced Analytics Dashboard**
+
+Department-wise, building-wise, and time-slot-wise utilization insights.
+
+**8. Campus ERP Integration**
+
+Integration with existing institutional academic and administrative systems.
+
+**9. Energy-Aware Classroom Allocation**
+
+Better resource utilization through consideration of electricity and other infrastructure requirements.
+
+**10. Multi-Campus Management**
+
+Extending the platform to support multiple educational campuses.
+
+---
+
+## 15. Expected Impact
+
+ClassOra aims to help educational institutions:
+
+- Reduce manual classroom allocation effort.
 - Prevent scheduling conflicts.
 - Improve classroom capacity matching.
-- Identify unused infrastructure.
-- Make classroom allocation more efficient.
+- Identify potentially underutilized infrastructure.
 - Improve visibility into campus resource utilization.
-- Support faster and more informed scheduling decisions.
+- Support faster scheduling decisions.
+- Encourage efficient use of existing educational infrastructure.
 
-The actual impact should be measured during institutional pilots using baseline and post-implementation data rather than assumed in advance.
-
----
-
-## 15. Live Application and Project Links
-
-| Resource | Link |
-|---|---|
-| Live Application | [Add your deployed application URL] |
-| GitHub Repository | [Add your GitHub repository URL] |
-| API Documentation | [Add your deployed FastAPI /docs URL] |
-| Demo Video | [Add your demonstration video URL] |
-
-**Live Application:** `YOUR_LIVE_APPLICATION_URL`
-
-**GitHub:** `YOUR_GITHUB_REPOSITORY_URL`
+Actual impact should be measured through institutional pilots using baseline and post-implementation data rather than assumed performance improvements.
 
 ---
 
-## 16. Why ClassIQ?
+## 16. Why ClassOra?
 
 Traditional classroom management focuses on assigning rooms and preparing schedules.
 
-ClassIQ goes further by connecting scheduling, optimization, prediction, and resource analytics into one intelligent decision-making platform.
+ClassOra aims to go further by connecting classroom management, scheduling, optimization, occupancy analysis, and intelligent recommendations in one platform.
 
-Its core innovation is the combination of:
+Its long-term innovation focuses on:
 
-- Constraint-based academic timetable generation.
 - Intelligent classroom capacity matching.
+- Constraint-based academic timetable generation.
 - Predictive occupancy analytics.
 - Underutilized space detection.
-- Explainable classroom optimization.
+- Explainable allocation recommendations.
 - Approval-based intelligent rescheduling.
+- Data-driven campus resource optimization.
 
-**ClassIQ doesn't just manage classrooms. It helps institutions make better decisions about their entire academic space utilization.**
+**ClassOra doesn't just manage classrooms. It aims to make every academic space more useful, efficient, and intelligent.**
 
 ---
 
-<p align="center">
-  <strong>ClassIQ – Every Space. Every Schedule. Optimized by AI.</strong>
-</p>
+## 17. Project Links
 
-<p align="center">
-  Built to make campus infrastructure smarter, scheduling simpler, and resource utilization more efficient.
-</p>
+| Resource          | Link                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| Live Application  | [ClassOra](https://classora-ba5ff.web.app)                                              |
+| GitHub Repository | [ClassOra on GitHub](https://github.com/deeveshnemade2007/ClassOra)                     |
+| Firebase Console  | [Firebase Project](https://console.firebase.google.com/project/classora-ba5ff/overview) |
+
+---
+
+\<p align="center">   \<strong>ClassOra – Every Space. Every Schedule. Optimized by AI.\</strong> \</p>
+
+\<p align="center">   Built to make campus infrastructure smarter, scheduling simpler, and resource utilization more efficient. \</p>
