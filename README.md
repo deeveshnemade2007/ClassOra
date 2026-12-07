@@ -4,12 +4,12 @@
 
 **An intelligent campus scheduling and classroom resource optimization platform designed to improve academic space utilization, simplify classroom allocation, and support smarter institutional decision-making.**
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Domain-Smart%20Campus-2563EB?style=for-the-badge](https://img.shields.io/badge/Domain-Smart%20Campus-2563EB?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Platform-Web%20Application-8B5CF6?style=for-the-badge](https://img.shields.io/badge/Platform-Web%20Application-8B5CF6?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Hosting-Firebase-FFCA28?style=for-the-badge](https://img.shields.io/badge/Hosting-Firebase-FFCA28?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Status-Prototype-0891B2?style=for-the-badge](https://img.shields.io/badge/Status-Prototype-0891B2?style=for-the-badge)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Domain-Smart%20Campus-2563EB?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Platform-Web%20Application-8B5CF6?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Hosting-Firebase-FFCA28?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Status-Prototype-0891B2?style=for-the-badge" />
+</p>
 
 ---
 
