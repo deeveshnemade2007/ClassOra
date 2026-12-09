@@ -120,18 +120,20 @@ Future recommendations for alternative classroom assignments when rooms become u
 
 The current prototype includes the following functionality:
 
-| Feature                  | Description                                 | Status      |
-| ------------------------ | ------------------------------------------- | ----------- |
-| Dashboard                | Classroom and scheduling overview           | Implemented |
-| Classroom Management     | Manage classroom records and capacities     | Implemented |
-| Classroom Allocation     | Recommend suitable available classrooms     | Implemented |
-| Conflict Detection       | Identify scheduling conflicts               | Implemented |
-| Occupancy Simulation     | Demonstrate simulated occupancy changes     | Implemented |
-| Schedule-Based Analytics | Analyze timetable and classroom utilization | Implemented |
-| Admin Dashboard          | Manage administrative operations            | Implemented |
-| Allocation Requests      | Review and approve or reject requests       | Implemented |
-| JSON Export              | Download campus data backups                | Implemented |
-| JSON Import              | Restore campus data from backups            | Implemented |
+| Feature                  | Description                                         | Status      |
+| ------------------------ | --------------------------------------------------- | ----------- |
+| Dashboard                | Classroom and scheduling overview                   | Implemented |
+| Classroom Management     | Add, edit, filter, and delete rooms across A/B/C-Wing | Implemented |
+| Classroom Allocation     | Recommend rooms and suggest conflict-free alt slots | Implemented |
+| Weekly Timetable         | Interactive Mon–Sat grid with CSV export            | Implemented |
+| Conflict Detection       | Identify room, faculty, division, capacity & eq     | Implemented |
+| Occupancy Simulation     | Demonstrate simulated occupancy & cancellations     | Implemented |
+| Library Occupancy        | Track student entry/exit across 300 library seats   | Implemented |
+| Schedule-Based Analytics | Building bars, weekly slot heatmap & underuse check | Implemented |
+| Admin Dashboard          | Approvals queue, class shifting & passcode settings | Implemented |
+| Allocation Requests      | Review, batch-approve, or reject requests           | Implemented |
+| JSON Export              | Download campus data backups                        | Implemented |
+| JSON Import              | Restore campus data from backups                    | Implemented |
 | Cloud Database           | Shared institutional data storage           | Planned     |
 | User Authentication      | Secure multi-user authentication            | Planned     |
 | ML Occupancy Prediction  | Predict classroom demand                    | Planned     |
@@ -409,7 +411,15 @@ Open:
 public/index.html
 ```
 
-in a browser, or use the VS Code Live Server extension.
+in a browser, or serve `public/` using VS Code Live Server or a local HTTP server.
+
+#### Run Unit Tests
+
+```bash
+npm test
+```
+
+Runs the Node.js unit test suite (`tests/engine.test.mjs`) for the scheduling, conflict detection, utilization, backup validation, and CSV export engine (`public/js/engine.js`).
 
 #### Step 3: Install Firebase CLI
 
