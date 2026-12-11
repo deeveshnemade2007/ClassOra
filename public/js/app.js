@@ -123,9 +123,42 @@
         }
     }
 
+    const NAV_ICONS = {
+        overview: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+        allocate: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><rect x="5" y="5" width="14" height="14" rx="2"/></svg>',
+        timetable: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>',
+        rooms: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>',
+        occupancy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        library: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+        conflicts: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+        analytics: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg>',
+        admin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5Z"/></svg>'
+    };
+
+    function closeMobileNav() {
+        const sidebar = $('#sidebar');
+        const backdrop = $('#backdrop');
+        const burger = $('#burger');
+        if (sidebar) sidebar.classList.remove('open');
+        if (backdrop) backdrop.hidden = true;
+        if (burger) burger.setAttribute('aria-expanded', 'false');
+    }
+
+    function openMobileNav() {
+        const sidebar = $('#sidebar');
+        const backdrop = $('#backdrop');
+        const burger = $('#burger');
+        if (sidebar) sidebar.classList.add('open');
+        if (backdrop) backdrop.hidden = false;
+        if (burger) burger.setAttribute('aria-expanded', 'true');
+    }
+
     function toast(message, isError) {
         const container = $('#toasts');
         if (!container) return;
+        while (container.children.length >= 3) {
+            container.firstElementChild.remove();
+        }
         const el = document.createElement('div');
         el.className = 'toast' + (isError ? ' e' : '');
         el.setAttribute('role', 'status');
@@ -137,14 +170,14 @@
         closeBtn.type = 'button';
         closeBtn.className = 'toast-close';
         closeBtn.setAttribute('aria-label', 'Dismiss notification');
-        closeBtn.textContent = '×';
+        closeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
         closeBtn.onclick = () => el.remove();
 
         el.append(text, closeBtn);
         container.append(el);
         setTimeout(() => {
             if (el.isConnected) el.remove();
-        }, 4200);
+        }, 3200);
     }
 
     function emptyBox(message) {
@@ -174,7 +207,9 @@
     function updateNavBadges() {
         const conflictCount = E.findConflicts(S).length;
         const pendingCount = S.req.length;
-        document.querySelectorAll('.links a').forEach(link => {
+        const lib = E.getLibraryStatus(S);
+
+        document.querySelectorAll('.side-links a').forEach(link => {
             const href = link.getAttribute('href');
             const oldBadge = link.querySelector('.nav-badge');
             if (oldBadge) oldBadge.remove();
@@ -189,8 +224,30 @@
                 badge.className = 'nav-badge';
                 badge.textContent = String(pendingCount);
                 link.appendChild(badge);
+            } else if (href === '#library') {
+                const badge = document.createElement('span');
+                badge.className = 'nav-badge';
+                badge.textContent = `${lib.occupied}/${lib.capacity}`;
+                link.appendChild(badge);
             }
         });
+
+        const topMeta = $('#topbar-meta');
+        if (topMeta) {
+            topMeta.innerHTML = `
+                <a class="topbar-pill hide-sm" href="#library"><span class="dot"></span>Library ${lib.occupied}/${lib.capacity} (${lib.vacant} vacant)</a>
+                ${conflictCount > 0 ? `<a class="topbar-pill warn" href="#conflicts"><span class="dot"></span>${conflictCount} Conflict${conflictCount > 1 ? 's' : ''}</a>` : ''}
+                <a class="btn s" href="#allocate">+ Allocate</a>`;
+        }
+
+        const sideFoot = $('#sidebar-foot');
+        if (sideFoot) {
+            const activeCls = S.cls.filter(b => E.isLiveClass(S, b)).length;
+            sideFoot.innerHTML = `
+                <strong>Campus summary</strong>
+                <div class="tnum">${S.rooms.length} rooms · ${activeCls} active classes</div>
+                <div class="tnum">Library: ${lib.occupied}/${lib.capacity} occupied</div>`;
+        }
     }
 
     function exportBackup() {
@@ -275,44 +332,94 @@
 
         const kpis = [
             ['Rooms', rooms.length],
-            ['Laboratories', rooms.filter(r => r.type === 'Laboratory').length],
             ['Total seats', rooms.reduce((sum, r) => sum + r.cap, 0)],
             ['Scheduled classes', `${activeClasses.length}${S.cancelled.length ? ` (+${S.cancelled.length} cancelled)` : ''}`],
-            ['Library occupancy', `${lib.occupied}/${lib.capacity} (${lib.vacant} vacant)`],
-            ['Pending requests', S.req.length],
-            ['Conflicts', cf.length],
-            ['Utilization (timetable)', `${E.computeUtilization(S, rooms)}%`]
+            ['Timetable utilization', `${E.computeUtilization(S, rooms)}%`],
+            ['Library seats', `${lib.occupied} / ${lib.capacity}`]
         ];
 
         const hero = `
             <section class="glass hero">
-                <span class="tag">Spatial campus intelligence</span>
                 <h1>Every space.<br>Every schedule.<br>Optimized.</h1>
-                <p>Allocate the right-sized room, inspect weekly timetables, track 300-seat library occupancy, catch scheduling conflicts, and spot underutilized academic spaces.</p>
+                <p>Allocate best-fit classrooms across A-Wing, B-Wing, and C-Wing, inspect weekly timetables, monitor 300-seat library occupancy, and resolve scheduling conflicts in one workspace.</p>
                 <div class="row mt-md">
                     <a class="btn" href="#allocate">Allocate a class</a>
                     <a class="btn g" href="#rooms">Manage rooms</a>
-                    <a class="btn g" href="#timetable">Weekly timetable</a>
                     <a class="btn g" href="#library">Library (${lib.vacant} vacant)</a>
                     ${!rooms.length && !S.cls.length ? `<button class="btn g" type="button" data-act="load-sample">Load sample campus data</button>` : ''}
                 </div>
             </section>`;
 
         if (!rooms.length) {
-            return hero + emptyBox('No campus data yet. Add your campus classrooms or load the optional sample dataset above to explore ClassOra.');
+            return hero +
+                `<div class="grid"><div class="glass card kpi card-link"><b>${lib.occupied} / ${lib.capacity}</b><span>Library occupied (${lib.vacant} vacant)</span></div></div>` +
+                emptyBox('No classrooms added yet. Add rooms in A-Wing, B-Wing, or C-Wing, or load the optional sample campus dataset above.');
         }
 
-        const alerts = [];
+        const wingRows = getBuildingChoices().map(wing => {
+            const wingRooms = rooms.filter(r => r.building === wing);
+            const wingSeats = wingRooms.reduce((sum, r) => sum + r.cap, 0);
+            const wingUtil = E.computeUtilization(S, wingRooms);
+            return `
+                <div class="mt-sm">
+                    <div class="row-between">
+                        <span><b>${esc(wing)}</b> · ${wingRooms.length} room${wingRooms.length === 1 ? '' : 's'} (${wingSeats} seats)</span>
+                        <span class="mu tnum">${wingUtil}%</span>
+                    </div>
+                    <div class="bar mt-sm"><i style="width:${wingUtil}%"></i></div>
+                </div>`;
+        }).join('');
+
+        const attentionHtml = [];
         if (cf.length) {
-            alerts.push(`<div class="glass card sev"><b>${cf.length} active scheduling conflict${cf.length > 1 ? 's' : ''}</b><p class="mu mt-sm">${esc(cf[0].t)}: ${esc(cf[0].d)}</p><a class="btn s mt-sm" href="#conflicts">Review conflicts</a></div>`);
+            attentionHtml.push(`
+                <div class="card sev mb-sm">
+                    <b>${cf.length} active scheduling conflict${cf.length > 1 ? 's' : ''}</b>
+                    <p class="mu mt-sm">${esc(cf[0].t)}: ${esc(cf[0].d)}</p>
+                    <a class="btn s mt-sm" href="#conflicts">Review conflicts</a>
+                </div>`);
         }
         if (S.req.length) {
-            alerts.push(`<div class="glass card"><b>${S.req.length} pending approval request${S.req.length > 1 ? 's' : ''}</b><p class="mu mt-sm">Allocation requests are waiting in the Admin queue.</p><a class="btn g s mt-sm" href="#admin">Open Admin queue</a></div>`);
+            attentionHtml.push(`
+                <div class="card mb-sm" style="background:var(--surface-subtle)">
+                    <b>${S.req.length} pending approval request${S.req.length > 1 ? 's' : ''}</b>
+                    <p class="mu mt-sm">Allocation requests are awaiting administrator review.</p>
+                    <a class="btn g s mt-sm" href="#admin">Open Admin queue</a>
+                </div>`);
+        }
+        if (!attentionHtml.length) {
+            attentionHtml.push(`
+                <div class="card" style="background:var(--ok-bg);border-color:var(--ok-bd)">
+                    <b style="color:var(--ok)">Schedule is conflict-free</b>
+                    <p class="mu mt-sm">No double-bookings, capacity mismatches, or pending requests right now.</p>
+                </div>`);
         }
 
         return hero +
             `<div class="grid">${kpis.map(k => `<div class="glass card kpi"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join('')}</div>` +
-            (alerts.length ? `<div class="grid">${alerts.join('')}</div>` : '');
+            `<div class="split-grid">
+                <section class="glass card">
+                    <div class="row-between mb-sm">
+                        <h3>Campus wings &amp; library capacity</h3>
+                        <a class="mu" href="#analytics">Full analytics</a>
+                    </div>
+                    ${wingRows}
+                    <div class="mt-md" style="padding-top:12px;border-top:1px solid var(--border)">
+                        <div class="row-between">
+                            <span><b>Central Library</b> · ${lib.vacant} vacant of ${lib.capacity}</span>
+                            <span class="mu tnum">${lib.pct}%</span>
+                        </div>
+                        <div class="bar ${lib.occupied >= lib.capacity ? 'over' : ''} mt-sm"><i style="width:${lib.pct}%"></i></div>
+                    </div>
+                </section>
+                <section class="glass card">
+                    <div class="row-between mb-sm">
+                        <h3>Needs attention</h3>
+                        <a class="mu" href="#timetable">View timetable</a>
+                    </div>
+                    ${attentionHtml.join('')}
+                </section>
+            </div>`;
     }
 
     function getBuildingChoices() {
@@ -364,6 +471,15 @@
             return formHtml + emptyBox('No rooms added yet.');
         }
 
+        const wingPills = `
+            <div class="filter-pills" role="group" aria-label="Quick filter by building wing">
+                <button class="pill-btn ${f.building === '' ? 'active' : ''}" type="button" data-act="wing-filter" data-wing="">All Wings (${S.rooms.length})</button>
+                ${buildings.map(b => {
+                    const count = S.rooms.filter(r => r.building === b).length;
+                    return `<button class="pill-btn ${f.building === b ? 'active' : ''}" type="button" data-act="wing-filter" data-wing="${esc(b)}">${esc(b)} (${count})</button>`;
+                }).join('')}
+            </div>`;
+
         const filterBar = `
             <div class="glass card row mb-sm">
                 <label>Search<input id="rf-q" placeholder="Room, building, equipment..." value="${esc(f.q)}"></label>
@@ -407,7 +523,7 @@
                 </table>
             </div>` : emptyBox('No rooms match your current search or filters.');
 
-        return formHtml + filterBar + table;
+        return formHtml + wingPills + filterBar + table;
     }
 
     function renderAllocate() {
@@ -892,7 +1008,11 @@
             <section class="glass card mb-md">
                 <div class="row-between mb-sm">
                     <h3>Seat capacity blocks (10 seats per block)</h3>
-                    <span class="mu">${lib.occupied} occupied · ${lib.vacant} vacant</span>
+                    <div class="lib-legend">
+                        <span><i class="lib-dot" style="background:var(--accent)"></i>Full (10/10)</span>
+                        <span><i class="lib-dot" style="background:var(--ok-bg);border:1px solid var(--ok-bd)"></i>Partial</span>
+                        <span><i class="lib-dot" style="background:var(--surface-subtle);border:1px solid var(--border)"></i>Vacant</span>
+                    </div>
                 </div>
                 <div class="lib-grid">${blocksHtml}</div>
             </section>
@@ -1192,29 +1312,29 @@
         const hash = location.hash.slice(1) || 'overview';
         const isKnown = PAGES.some(p => p[0] === hash);
         currentRoute = isKnown ? hash : '404';
+        const pageLabel = isKnown ? PAGES.find(p => p[0] === hash)[1] : 'Page not found';
 
-        document.title = (isKnown ? PAGES.find(p => p[0] === hash)[1] + ' – ' : 'Page not found – ') + 'ClassOra';
+        document.title = pageLabel + ' – ClassOra';
+        const topTitle = $('#topbar-title');
+        if (topTitle) topTitle.textContent = pageLabel;
 
         const appEl = $('#app');
         if (appEl) {
             appEl.innerHTML = `<div class="view">${
                 isKnown
                     ? VIEWS[hash]()
-                    : `<div class="glass hero"><span class="tag">Error 404</span><h1>Lost in space.</h1><p>That page does not exist.</p><a class="btn mt-md" href="#overview">Back to overview</a></div>`
+                    : `<div class="glass hero"><h1>Page not found</h1><p>That view does not exist in ClassOra.</p><a class="btn mt-md" href="#overview">Back to overview</a></div>`
             }</div>`;
         }
 
-        document.querySelectorAll('.links a').forEach(a => {
+        document.querySelectorAll('.side-links a').forEach(a => {
             const active = a.getAttribute('href') === '#' + hash;
             a.classList.toggle('on', active);
             if (active) a.setAttribute('aria-current', 'page');
             else a.removeAttribute('aria-current');
         });
 
-        const links = $('#links');
-        const burger = $('#burger');
-        if (links) links.classList.remove('open');
-        if (burger) burger.setAttribute('aria-expanded', 'false');
+        closeMobileNav();
 
         updateNavBadges();
         if (hash === 'occupancy') drawOccupancyGrid();
@@ -1282,6 +1402,12 @@
                 toast('All campus records cleared.');
                 render();
             }
+            return;
+        }
+
+        if (act === 'wing-filter') {
+            ui.roomFilter.building = trigger.dataset.wing || '';
+            render();
             return;
         }
 
@@ -1536,16 +1662,20 @@
     const footerLinksEl = $('#fl');
     const yrEl = $('#yr');
     const burgerEl = $('#burger');
+    const closeEl = $('#sidebar-close');
+    const backdropEl = $('#backdrop');
 
-    if (linksEl) linksEl.innerHTML = PAGES.map(p => `<a href="#${p[0]}">${esc(p[1])}</a>`).join('');
+    if (linksEl) {
+        linksEl.innerHTML = PAGES.map(p => `<a href="#${p[0]}">${NAV_ICONS[p[0]] || ''}<span>${esc(p[1])}</span></a>`).join('');
+    }
     if (footerLinksEl) footerLinksEl.innerHTML = PAGES.map(p => `<a href="#${p[0]}">${esc(p[1])}</a>`).join('');
     if (yrEl) yrEl.textContent = String(new Date().getFullYear());
-    if (burgerEl && linksEl) {
-        burgerEl.onclick = () => {
-            const open = linksEl.classList.toggle('open');
-            burgerEl.setAttribute('aria-expanded', String(open));
-        };
-    }
+    if (burgerEl) burgerEl.onclick = openMobileNav;
+    if (closeEl) closeEl.onclick = closeMobileNav;
+    if (backdropEl) backdropEl.onclick = closeMobileNav;
+    window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeMobileNav();
+    });
 
     window.addEventListener('hashchange', render);
     render();
